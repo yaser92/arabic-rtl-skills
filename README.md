@@ -8,6 +8,7 @@ Skills for [Claude Code](https://claude.com/claude-code) that help you build Ara
 | [`arabic-typography`](skills/arabic-typography/SKILL.md) | Font stacks, line height, letter-spacing, numerals, and PDF font embedding for Arabic text |
 | [`bidi-text-bugs`](skills/bidi-text-bugs/SKILL.md) | Scrambled punctuation, reversed numbers, and mixed Arabic/English strings in UI, PDFs, and logs |
 | [`arabic-ui-copy-review`](skills/arabic-ui-copy-review/SKILL.md) | Reviewing Arabic UI text for natural wording, terminology, plurals, and gender |
+| [`saudi-localization`](skills/saudi-localization/SKILL.md) | Riyal symbol and amounts, Hijri dates, mobile numbers, national ID, short address, Riyadh time and weekend, with tested helpers |
 
 ## Models
 
@@ -19,6 +20,7 @@ Each skill sets a `model` in its frontmatter, chosen for the kind of work it doe
 | `arabic-typography` | `sonnet` | Recommendations from established rules |
 | `bidi-text-bugs` | `opus` | Reasoning through subtle bidi-algorithm behavior |
 | `arabic-ui-copy-review` | `fable` | Judging wording quality in Arabic |
+| `saudi-localization` | `sonnet` | Applying documented rules and tested helpers |
 
 For a second opinion on the riskiest findings (for example a bidi diagnosis), you can also ask another model, such as Codex, to review the result independently. That is a manual step and is not configured by this repository. The model choices are a starting point and have not been benchmarked.
 
@@ -51,9 +53,11 @@ A `/plugin marketplace add` install is not available yet because the repository 
 
 Install steps follow the [Claude Code plugin docs](https://code.claude.com/docs/en/plugins/install.md); the commands above were checked against those docs but not run end to end.
 
+The Saudi helpers have their own tests: `node --test tests/saudi.test.mjs`.
+
 ## Status
 
-Version 0.1: an early set of skills written from established references (CSS logical properties, the Unicode Bidirectional Algorithm, CLDR plural rules). They have not yet been tested across many real projects, which is where contributions help most.
+Version 0.2: an early set of skills written from established references (CSS logical properties, the Unicode Bidirectional Algorithm, CLDR plural rules). They have not yet been tested across many real projects, which is where contributions help most.
 
 ## Contributing
 
@@ -67,4 +71,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## بالعربي
 
-مهارات (Skills) لـ Claude Code تساعدك في بناء برمجيات عربية تُكتب من اليمين إلى اليسار: تدقيق تخطيط RTL، وتنسيق الخطوط العربية، وإصلاح أخطاء النص ثنائي الاتجاه، ومراجعة نصوص الواجهات العربية. المشروع في بداياته، ومساهماتك في حالات الأخطاء الواقعية تفيده أكثر من غيرها.
+مهارات (Skills) لـ Claude Code تساعدك في بناء برمجيات عربية تُكتب من اليمين إلى اليسار: تدقيق تخطيط RTL، وتنسيق الخطوط العربية، وإصلاح أخطاء النص ثنائي الاتجاه، ومراجعة نصوص الواجهات العربية، والتوطين السعودي. المشروع في بداياته، ومساهماتك في حالات الأخطاء الواقعية تفيده أكثر من غيرها.
