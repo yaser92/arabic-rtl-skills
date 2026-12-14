@@ -1,0 +1,13 @@
+{
+  "name": "arabic-rtl-skills",
+  "description": "Claude Code skills for Arabic, right-to-left (RTL), and Saudi software.",
+  "owner": { "name": "yaser92" },
+  "plugins": [
+    {
+      "name": "arabic-rtl-skills",
+      "source": "./",
+      "description": "Arabic and RTL layout, typography, bidi text bugs, Arabic UI copy, and Saudi localization (riyal symbol, Hijri dates, mobile numbers, national ID).",
+      "keywords": ["arabic", "rtl", "bidi", "saudi", "localization", "hijri", "riyal"]
+    }
+  ]
+}

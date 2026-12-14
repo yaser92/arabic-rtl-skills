@@ -10,6 +10,30 @@ Skills for [Claude Code](https://claude.com/claude-code) that help you build Ara
 | [`arabic-ui-copy-review`](skills/arabic-ui-copy-review/SKILL.md) | Reviewing Arabic UI text for natural wording, terminology, plurals, and gender |
 | [`saudi-localization`](skills/saudi-localization/SKILL.md) | Riyal symbol and amounts, Hijri dates, mobile numbers, national ID, short address, Riyadh time and weekend, with tested helpers |
 
+## Problems these skills fix
+
+| You see | Why | Skill |
+|---|---|---|
+| Arabic text shows the period or bracket on the wrong side | Wrong paragraph direction around neutral characters | `bidi-text-bugs` |
+| A phone number's digit groups appear reversed in an Arabic page | The number needs its own left-to-right isolate | `bidi-text-bugs` |
+| Arabic letters look disconnected or reversed in a PDF | The generator does not shape Arabic | `arabic-typography` |
+| Icons, margins, or animations point the wrong way in RTL | Physical CSS properties such as `margin-left` | `rtl-layout-audit` |
+| Yesterday's date shows after midnight in Riyadh | `toISOString()` returns the UTC day | `saudi-localization` |
+| The Saudi Riyal symbol shows as an empty box | The font has no `U+20C1` glyph | `saudi-localization` |
+| `Number('١٢')` returns `NaN` | Arabic-Indic digits need converting first | `saudi-localization` |
+
+Example:
+
+```js
+// before: the UTC day, Sunday as a weekend day
+const day = order.createdAt.toISOString().slice(0, 10);
+const weekend = [0, 6].includes(order.createdAt.getDay());
+
+// after, with skills/saudi-localization/saudi.mjs
+const day = riyadhDate(order.createdAt);
+const weekend = isWeekend(order.createdAt); // Friday and Saturday
+```
+
 ## Models
 
 Each skill sets a `model` in its frontmatter, chosen for the kind of work it does. The override lasts for the turn the skill runs in; your session model resumes on your next prompt. If your organization's allowed-models list excludes the value, Claude Code ignores it and keeps your session model. To use your session model always, delete or change the `model:` line.
@@ -25,6 +49,13 @@ Each skill sets a `model` in its frontmatter, chosen for the kind of work it doe
 For a second opinion on the riskiest findings (for example a bidi diagnosis), you can also ask another model, such as Codex, to review the result independently. That is a manual step and is not configured by this repository. The model choices are a starting point and have not been benchmarked.
 
 ## Install
+
+Inside Claude Code:
+
+```
+/plugin marketplace add yaser92/arabic-rtl-skills
+/plugin install arabic-rtl-skills@arabic-rtl-skills
+```
 
 ### Try it for one session
 
@@ -49,9 +80,7 @@ On Windows that folder is `C:\Users\<you>\.claude\skills\arabic-rtl-skills`. Sta
 
 Copy a folder from `skills/` into `.claude/skills/` (one project) or `~/.claude/skills/` (all projects). Copied skills are not namespaced: use `/rtl-layout-audit`.
 
-A `/plugin marketplace add` install is not available yet because the repository has no `marketplace.json`.
-
-Install steps follow the [Claude Code plugin docs](https://code.claude.com/docs/en/plugins/install.md); the commands above were checked against those docs but not run end to end.
+Install steps follow the [Claude Code plugin docs](https://code.claude.com/docs/en/plugins/install.md); the two `/plugin` commands were tested from a local copy; the clone commands below were not run end to end.
 
 The Saudi helpers have their own tests: `node --test tests/saudi.test.mjs`.
 
@@ -70,5 +99,9 @@ MIT. See [LICENSE](LICENSE).
 ---
 
 ## بالعربي
+
+**عندك مشكلة من هذي؟** النص العربي يطلع مقلوب أو النقطة في الجهة الغلط، رقم الجوال تنعكس مجموعاته، الحروف العربية متقطعة في ملف PDF، التاريخ يطلع تاريخ أمس بعد نص الليل، رمز الريال الجديد يطلع مربع، أو الأرقام العربية ما تنقرأ في الكود.
+
+للتثبيت داخل Claude Code استخدم أمري `/plugin` في قسم Install.
 
 مهارات (Skills) لـ Claude Code تساعدك في بناء برمجيات عربية تُكتب من اليمين إلى اليسار: تدقيق تخطيط RTL، وتنسيق الخطوط العربية، وإصلاح أخطاء النص ثنائي الاتجاه، ومراجعة نصوص الواجهات العربية، والتوطين السعودي. المشروع في بداياته، ومساهماتك في حالات الأخطاء الواقعية تفيده أكثر من غيرها.
