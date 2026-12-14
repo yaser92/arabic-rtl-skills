@@ -1,0 +1,7 @@
+{
+  "name": "arabic-rtl-skills",
+  "version": "0.1.0",
+  "description": "Skills for building Arabic and right-to-left software: RTL layout audits, Arabic typography, bidi text bugs, and Arabic UI copy review.",
+  "author": { "name": "yaser92" },
+  "license": "MIT"
+}

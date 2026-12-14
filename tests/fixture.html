@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>RTL skills fixture</title>
+<style>
+  body { font-family: "Segoe UI", Tahoma, sans-serif; margin: 16px; line-height: 1.7; }
+  section { border: 1px solid #999; margin: 12px 0; padding: 8px; }
+  .row { display: flex; align-items: center; }
+  .icon { width: 20px; height: 20px; background: #c33; display: inline-block; }
+  /* BROKEN: physical */  .b-icon { margin-right: 16px; }
+  /* FIXED: logical */    .f-icon { margin-inline-end: 16px; }
+  .b-pos { position: absolute; left: 0; }
+  .f-pos { position: absolute; inset-inline-start: 0; }
+  .b-align { text-align: left; }
+  .f-align { text-align: start; }
+  .box { position: relative; height: 24px; }
+  .scroller { width: 200px; overflow-x: auto; white-space: nowrap; border: 1px solid #666; }
+  .wide { width: 600px; display: block; }
+  .tracked { letter-spacing: 6px; }
+</style>
+</head>
+<body>
+<section id="s1"><h3>1 Margin: broken (margin-right) vs fixed (margin-inline-end), dir=rtl</h3>
+  <div class="row" id="b1"><span class="icon b-icon"></span><span class="t">نص بعد الأيقونة</span></div>
+  <div class="row" id="f1"><span class="icon f-icon"></span><span class="t">نص بعد الأيقونة</span></div>
+</section>
+<section id="s2"><h3>2 Position</h3>
+  <div class="box"><span class="b-pos" id="b2">تموضع</span></div>
+  <div class="box"><span class="f-pos" id="f2">تموضع</span></div>
+</section>
+<section id="s3"><h3>3 text-align</h3>
+  <p class="b-align" id="b3">محاذاة</p><p class="f-align" id="f3">محاذاة</p>
+</section>
+<section id="s4"><h3>4 Phone number in Arabic sentence</h3>
+  <p id="b4">اتصل بنا على +<span class="g">966</span> <span class="g">55</span> <span class="g">123</span> <span class="g">4567</span> اليوم</p>
+  <p id="f4">اتصل بنا على <span dir="ltr">+<span class="g">966</span> <span class="g">55</span> <span class="g">123</span> <span class="g">4567</span></span> اليوم</p>
+  <p id="f4b">اتصل بنا على <bdi>+<span class="g">966</span> <span class="g">55</span> <span class="g">123</span> <span class="g">4567</span></bdi> اليوم</p>
+</section>
+<section id="s5"><h3>5 Scroll in RTL</h3>
+  <div class="scroller" id="sc"><span class="wide">محتوى عريض جدا</span></div>
+</section>
+<section id="s6"><h3>6 letter-spacing on Arabic</h3>
+  <p id="t0">كتابة عربية متصلة</p><p id="t1" class="tracked">كتابة عربية متصلة</p>
+</section>
+<pre id="out"></pre>
+<script>
+const R = {};
+const rect = el => el.getBoundingClientRect();
+// 1: where is the gap relative to text? In RTL the icon is on the right; text to its left. gap should sit between them.
+function gap(id){ const row=document.getElementById(id); const i=row.querySelector('.icon'), t=row.querySelector('.t');
+  const ri=rect(i), rt=rect(t); return Math.round(ri.left - rt.right); }   // icon.left - text.right
+R.margin_broken_gap = gap('b1'); R.margin_fixed_gap = gap('f1');
+// 2: absolutely positioned element should be at the right edge in RTL
+const onRight = el => { const p = el.parentElement.getBoundingClientRect(), r = el.getBoundingClientRect(); return (r.left + r.right)/2 > (p.left + p.right)/2; };
+R.pos_broken_on_right = onRight(document.getElementById('b2'));
+R.pos_fixed_on_right  = onRight(document.getElementById('f2'));
+// 3: text-align (measure the text itself, not the full-width block)
+const range = n => { const r=document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); };
+const textOnRight = el => { const p = el.getBoundingClientRect(), r = range(el); return (r.left + r.right)/2 > (p.left + p.right)/2; };
+R.align_broken_text_on_right = textOnRight(document.getElementById('b3'));
+R.align_fixed_text_on_right  = textOnRight(document.getElementById('f3'));
+// 4: digit-group visual order left->right
+function groupsOrder(el){
+  const out=[...el.querySelectorAll('.g')].map(g=>[g.textContent, Math.round(g.getBoundingClientRect().left)]);
+  return out.sort((a,b)=>a[1]-b[1]).map(x=>x[0]).join(' ');   // visual left-to-right
+}
+R.phone_plain_order_ltr_to_right   = groupsOrder(document.getElementById('b4'));
+R.phone_dirLTR_order  = groupsOrder(document.getElementById('f4'));
+R.phone_bdi_order     = groupsOrder(document.getElementById('f4b'));
+// 5: scrollLeft
+const sc=document.getElementById('sc'); R.scroll_initial = sc.scrollLeft; sc.scrollLeft = -50; R.scroll_after_set_minus50 = sc.scrollLeft; R.scroll_max_extent = sc.scrollWidth - sc.clientWidth;
+// 6: letter-spacing widths
+R.width_plain = Math.round(range(document.getElementById('t0')).width);
+R.width_tracked = Math.round(range(document.getElementById('t1')).width);
+// 7: Intl
+R.plural = [0,1,2,3,10,11,99,100,101,102].map(n=>n+':'+new Intl.PluralRules('ar').select(n)).join(' ');
+R.plural_categories = new Intl.PluralRules('ar').resolvedOptions().pluralCategories.join(',');
+R.num_ar_SA = new Intl.NumberFormat('ar-SA').format(1234567.89);
+R.num_ar_EG = new Intl.NumberFormat('ar-EG').format(1234567.89);
+R.num_ar = new Intl.NumberFormat('ar').format(1234567.89);
+R.num_ar_SA_latn = new Intl.NumberFormat('ar-SA-u-nu-latn').format(1234567.89);
+R.dir_pseudo = (()=>{ try { return document.documentElement.matches(':dir(rtl)'); } catch(e){ return 'unsupported: '+e.message; } })();
+R.float_inline_start = CSS.supports('float','inline-start');
+R.logical_props = ['margin-inline-start','padding-inline-end','inset-inline-start','border-inline-start','border-start-start-radius'].map(p=>p+':'+CSS.supports(p,'0')).join(' ');
+R.ua = navigator.userAgent;
+document.getElementById('out').textContent = JSON.stringify(R,null,2);
+window.__R = R;
+</script>
+</body>
+</html>
