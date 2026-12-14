@@ -32,6 +32,7 @@ Rules change. For anything legal or financial, check the current official source
 
 - Riyadh is UTC+3 with no daylight saving. Still use the `Asia/Riyadh` zone name, not a fixed offset.
 - `date.toISOString().slice(0, 10)` is the UTC day: between 00:00 and 03:00 in Riyadh it returns yesterday.
+- `getDay()` and `getDate()` follow the device or server time zone. Derive the weekday in `Asia/Riyadh`, as `isWeekend` does.
 - The weekend is Friday and Saturday, so the working week starts on Sunday. Check calendar widgets, "business days" logic, SLAs, and weekly reports.
 - Public holidays (the Eids, National Day, Founding Day) are not computable from the weekend rule; make them configurable.
 
@@ -54,7 +55,7 @@ Rules change. For anything legal or financial, check the current official source
 
 ## Input
 
-- Convert Arabic-Indic digits to ASCII before validating or parsing any numeric field. `Number('١٢')` is `NaN`, and `\d` in JavaScript does not match them.
+- Both digit ranges occur (`U+0660`-`U+0669` and `U+06F0`-`U+06F9`); `normalizeDigits` handles both. Convert Arabic-Indic digits to ASCII before validating or parsing any numeric field. `Number('١٢')` is `NaN`, and `\d` in JavaScript does not match them.
 
 ## Report
 
