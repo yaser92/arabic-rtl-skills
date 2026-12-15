@@ -9,6 +9,7 @@ Skills for [Claude Code](https://claude.com/claude-code) that help you build Ara
 | [`bidi-text-bugs`](skills/bidi-text-bugs/SKILL.md) | Scrambled punctuation, reversed numbers, and mixed Arabic/English strings in UI, PDFs, and logs |
 | [`arabic-ui-copy-review`](skills/arabic-ui-copy-review/SKILL.md) | Reviewing Arabic UI text for natural wording, terminology, plurals, and gender |
 | [`saudi-localization`](skills/saudi-localization/SKILL.md) | Riyal symbol and amounts, Hijri dates, mobile numbers, national ID, short address, Riyadh time and weekend, with tested helpers |
+| [`saudi-numbers`](skills/saudi-numbers/SKILL.md) | Riyal amounts in Arabic words (tafqeet) for invoices and cheques, and checks for Saudi IBANs, VAT numbers and commercial registration numbers, with tested helpers |
 
 ## Problems these skills fix
 
