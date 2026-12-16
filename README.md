@@ -1,5 +1,7 @@
 # arabic-rtl-skills
 
+![arabic-rtl-skills: Skills for Arabic and RTL software](assets/cover.png)
+
 Skills for [Claude Code](https://claude.com/claude-code) that help you build Arabic and right-to-left (RTL) software. Most AI coding help assumes left-to-right layouts and English copy; these skills cover the places where that assumption breaks.
 
 | Skill | Use it for |
